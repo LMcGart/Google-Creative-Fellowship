@@ -1,0 +1,175 @@
+@font-face {
+  font-family: "PP Mondwest";
+  src: url("../assets/fonts/PPMondwest-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PP Mondwest", sans-serif;
+  background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+h1 {
+  font-weight: normal;
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  color: #1a1a1a;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeIn 1s ease forwards 0.2s;
+}
+
+.carousel-wrapper {
+  width: 90vw;
+  max-width: 900px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards 0.5s;
+}
+
+.image-region {
+  position: relative;
+}
+
+.chevron {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease;
+  opacity: 0.25;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+#prev {
+  left: -3.5rem;
+}
+
+#next {
+  right: -3.5rem;
+}
+
+.chevron:hover {
+  opacity: 0.75;
+}
+
+.chevron svg {
+  width: 24px;
+  height: 24px;
+  stroke: #000000;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.image-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-track {
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  display: block;
+}
+
+.caption {
+  text-align: center;
+  margin-top: 1.6rem;
+}
+
+.location {
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: #1a1a1a;
+}
+
+.year {
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: #999;
+  margin-top: 0.4rem;
+}
+
+.indicators {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease forwards 0.8s;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d5d5d5;
+  transition: background 0.4s ease;
+}
+
+.dot.active {
+  background: #1a1a1a;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    margin-bottom: 2rem;
+  }
+
+  .carousel-wrapper {
+    width: 96vw;
+  }
+
+  #prev {
+    left: -2rem;
+  }
+
+  #next {
+    right: -2rem;
+  }
+
+  .chevron {
+    padding: 0.4rem;
+  }
+
+  .indicators {
+    margin-top: 1.5rem;
+  }
+}
