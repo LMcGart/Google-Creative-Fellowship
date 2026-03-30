@@ -157,12 +157,16 @@ h1 {
     width: 96vw;
   }
 
+  .carousel-wrapper {
+    width: 80vw;
+  }
+
   #prev {
-    left: -2rem;
+    left: -3rem;
   }
 
   #next {
-    right: -2rem;
+    right: -3rem;
   }
 
   .chevron {
